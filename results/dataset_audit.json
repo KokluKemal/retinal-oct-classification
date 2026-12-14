@@ -1,0 +1,61 @@
+{
+  "train": {
+    "samples": 97477,
+    "class_counts": [
+      33484,
+      10213,
+      7754,
+      46026
+    ],
+    "exact_extra_copies": 6425,
+    "duplicate_hashes_with_conflicting_labels": 222,
+    "constant_images": 0
+  },
+  "val": {
+    "samples": 10832,
+    "class_counts": [
+      3721,
+      1135,
+      862,
+      5114
+    ],
+    "exact_extra_copies": 107,
+    "duplicate_hashes_with_conflicting_labels": 5,
+    "constant_images": 0
+  },
+  "test": {
+    "samples": 1000,
+    "class_counts": [
+      250,
+      250,
+      250,
+      250
+    ],
+    "exact_extra_copies": 25,
+    "duplicate_hashes_with_conflicting_labels": 0,
+    "constant_images": 0
+  },
+  "cross_split_exact_unique_hashes": {
+    "train:val": 1334,
+    "train:test": 0,
+    "val:test": 0
+  },
+  "native_resolution_alignment_spot_check": {
+    "train": {
+      "nonconstant_pairs": 64,
+      "median_pearson_r": 0.9963948328234213,
+      "min_pearson_r": 0.9857766246702074
+    },
+    "val": {
+      "nonconstant_pairs": 64,
+      "median_pearson_r": 0.9962208462214451,
+      "min_pearson_r": 0.9887495680522026
+    },
+    "test": {
+      "nonconstant_pairs": 64,
+      "median_pearson_r": 0.9968360655178807,
+      "min_pearson_r": 0.9898862455351548
+    }
+  },
+  "test_images_exactly_matching_selected_train_or_validation": 0
+}

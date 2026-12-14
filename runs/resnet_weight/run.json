@@ -1,0 +1,97 @@
+{
+  "run": "resnet_weight",
+  "family": "resnet18",
+  "size": 64,
+  "weighted": true,
+  "augmentation": false,
+  "stats": [
+    0.0,
+    1.0
+  ],
+  "seed": 42,
+  "train_count": 97477,
+  "val_count": 10832,
+  "class_counts": [
+    33484,
+    10213,
+    7754,
+    46026
+  ],
+  "batch": 128,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "criterion": "CrossEntropyLoss",
+  "plan": [
+    [
+      "frozen",
+      3,
+      0.001
+    ],
+    [
+      "finetune",
+      12,
+      0.0001
+    ]
+  ],
+  "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+  "batchnorm_policy": "frozen stage: all backbone BatchNorm layers in eval mode (ImageNet statistics); finetune stage: BatchNorm layers in the unfrozen stages update their statistics",
+  "weight_source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "pretraining_dataset": "ImageNet-1K",
+  "framework": "2.5.1+cu121",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "threads": 4,
+  "trainable": {
+    "frozen": {
+      "parameter_tensors": [
+        "fc.weight",
+        "fc.bias"
+      ],
+      "parameter_count": 2052
+    },
+    "finetune": {
+      "parameter_tensors": [
+        "layer3.0.conv1.weight",
+        "layer3.0.bn1.weight",
+        "layer3.0.bn1.bias",
+        "layer3.0.conv2.weight",
+        "layer3.0.bn2.weight",
+        "layer3.0.bn2.bias",
+        "layer3.0.downsample.0.weight",
+        "layer3.0.downsample.1.weight",
+        "layer3.0.downsample.1.bias",
+        "layer3.1.conv1.weight",
+        "layer3.1.bn1.weight",
+        "layer3.1.bn1.bias",
+        "layer3.1.conv2.weight",
+        "layer3.1.bn2.weight",
+        "layer3.1.bn2.bias",
+        "layer4.0.conv1.weight",
+        "layer4.0.bn1.weight",
+        "layer4.0.bn1.bias",
+        "layer4.0.conv2.weight",
+        "layer4.0.bn2.weight",
+        "layer4.0.bn2.bias",
+        "layer4.0.downsample.0.weight",
+        "layer4.0.downsample.1.weight",
+        "layer4.0.downsample.1.bias",
+        "layer4.1.conv1.weight",
+        "layer4.1.bn1.weight",
+        "layer4.1.bn1.bias",
+        "layer4.1.conv2.weight",
+        "layer4.1.bn2.weight",
+        "layer4.1.bn2.bias",
+        "fc.weight",
+        "fc.bias"
+      ],
+      "parameter_count": 10495492
+    }
+  },
+  "class_weights": [
+    0.7277879118919373,
+    2.386101007461548,
+    3.1427972316741943,
+    0.5294670462608337
+  ],
+  "training_minutes": 23.05
+}

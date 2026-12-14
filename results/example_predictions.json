@@ -1,0 +1,58 @@
+[
+  {
+    "test_index": 4,
+    "label": 0,
+    "pred": 0,
+    "correct": true,
+    "score": 0.9999357461929321
+  },
+  {
+    "test_index": 6,
+    "label": 1,
+    "pred": 1,
+    "correct": true,
+    "score": 0.9989567995071411
+  },
+  {
+    "test_index": 1,
+    "label": 2,
+    "pred": 2,
+    "correct": true,
+    "score": 0.8450445532798767
+  },
+  {
+    "test_index": 0,
+    "label": 3,
+    "pred": 3,
+    "correct": true,
+    "score": 0.9863533973693848
+  },
+  {
+    "test_index": 669,
+    "label": 0,
+    "pred": 3,
+    "correct": false,
+    "score": 0.6503726840019226
+  },
+  {
+    "test_index": 47,
+    "label": 1,
+    "pred": 0,
+    "correct": false,
+    "score": 0.928570032119751
+  },
+  {
+    "test_index": 34,
+    "label": 2,
+    "pred": 0,
+    "correct": false,
+    "score": 0.7603285312652588
+  },
+  {
+    "test_index": 268,
+    "label": 3,
+    "pred": 0,
+    "correct": false,
+    "score": 0.4747636318206787
+  }
+]

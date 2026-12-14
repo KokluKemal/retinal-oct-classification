@@ -1,0 +1,100 @@
+{
+  "run": "mobilenet_v2",
+  "family": "mobilenet_v2",
+  "size": 64,
+  "weighted": false,
+  "augmentation": false,
+  "stats": [
+    0.0,
+    1.0
+  ],
+  "seed": 42,
+  "train_count": 97477,
+  "val_count": 10832,
+  "class_counts": [
+    33484,
+    10213,
+    7754,
+    46026
+  ],
+  "batch": 128,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "criterion": "CrossEntropyLoss",
+  "plan": [
+    [
+      "frozen",
+      3,
+      0.001
+    ],
+    [
+      "finetune",
+      12,
+      0.0001
+    ]
+  ],
+  "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+  "batchnorm_policy": "frozen stage: all backbone BatchNorm layers in eval mode (ImageNet statistics); finetune stage: BatchNorm layers in the unfrozen stages update their statistics",
+  "weight_source": "https://download.pytorch.org/models/mobilenet_v2-7ebf99e0.pth",
+  "pretraining_dataset": "ImageNet-1K",
+  "framework": "2.5.1+cu121",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "threads": 4,
+  "trainable": {
+    "frozen": {
+      "parameter_tensors": [
+        "classifier.1.weight",
+        "classifier.1.bias"
+      ],
+      "parameter_count": 5124
+    },
+    "finetune": {
+      "parameter_tensors": [
+        "features.14.conv.0.0.weight",
+        "features.14.conv.0.1.weight",
+        "features.14.conv.0.1.bias",
+        "features.14.conv.1.0.weight",
+        "features.14.conv.1.1.weight",
+        "features.14.conv.1.1.bias",
+        "features.14.conv.2.weight",
+        "features.14.conv.3.weight",
+        "features.14.conv.3.bias",
+        "features.15.conv.0.0.weight",
+        "features.15.conv.0.1.weight",
+        "features.15.conv.0.1.bias",
+        "features.15.conv.1.0.weight",
+        "features.15.conv.1.1.weight",
+        "features.15.conv.1.1.bias",
+        "features.15.conv.2.weight",
+        "features.15.conv.3.weight",
+        "features.15.conv.3.bias",
+        "features.16.conv.0.0.weight",
+        "features.16.conv.0.1.weight",
+        "features.16.conv.0.1.bias",
+        "features.16.conv.1.0.weight",
+        "features.16.conv.1.1.weight",
+        "features.16.conv.1.1.bias",
+        "features.16.conv.2.weight",
+        "features.16.conv.3.weight",
+        "features.16.conv.3.bias",
+        "features.17.conv.0.0.weight",
+        "features.17.conv.0.1.weight",
+        "features.17.conv.0.1.bias",
+        "features.17.conv.1.0.weight",
+        "features.17.conv.1.1.weight",
+        "features.17.conv.1.1.bias",
+        "features.17.conv.2.weight",
+        "features.17.conv.3.weight",
+        "features.17.conv.3.bias",
+        "features.18.0.weight",
+        "features.18.1.weight",
+        "features.18.1.bias",
+        "classifier.1.weight",
+        "classifier.1.bias"
+      ],
+      "parameter_count": 1686468
+    }
+  },
+  "training_minutes": 26.74
+}

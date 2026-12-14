@@ -1,0 +1,1512 @@
+{
+  "models": {
+    "baseline": {
+      "display": "Plain CNN (baseline)",
+      "macro_f1": 0.8654081430951074,
+      "accuracy": 0.867,
+      "test_loss": 0.4524754219055176,
+      "validation_f1": 0.9316634476171883,
+      "size": 64,
+      "strategy": "scratch",
+      "params": 80436,
+      "file_bytes": 331310,
+      "latency_ms": 1.6928998520597816,
+      "latency_device": "cpu",
+      "latency_threads": 4,
+      "validation_stages": {
+        "scratch": {
+          "macro_f1": 0.9316634476171883,
+          "epoch": 12
+        }
+      },
+      "selected_stage": "scratch",
+      "selected_epoch": 12,
+      "config": {
+        "run": "baseline",
+        "family": "plain",
+        "size": 64,
+        "weighted": false,
+        "augmentation": false,
+        "stats": [
+          0.18943297275524976,
+          0.20714813354946313
+        ],
+        "seed": 42,
+        "train_count": 97477,
+        "val_count": 10832,
+        "class_counts": [
+          33484,
+          10213,
+          7754,
+          46026
+        ],
+        "batch": 128,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "criterion": "CrossEntropyLoss",
+        "plan": [
+          [
+            "scratch",
+            15,
+            0.001
+          ]
+        ],
+        "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+        "batchnorm_policy": "all layers trained",
+        "weight_source": "random initialization",
+        "pretraining_dataset": null,
+        "framework": "2.5.1+cu121",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "threads": 4,
+        "trainable": {
+          "scratch": {
+            "parameter_tensors": [
+              "net.0.weight",
+              "net.1.weight",
+              "net.1.bias",
+              "net.4.weight",
+              "net.5.weight",
+              "net.5.bias",
+              "net.8.weight",
+              "net.9.weight",
+              "net.9.bias",
+              "net.12.weight",
+              "net.13.weight",
+              "net.13.bias",
+              "net.18.weight",
+              "net.18.bias"
+            ],
+            "parameter_count": 80436
+          }
+        },
+        "training_minutes": 41.56
+      },
+      "precision": [
+        0.6918767507002801,
+        1.0,
+        0.9751552795031055,
+        0.9291044776119403
+      ],
+      "recall": [
+        0.988,
+        0.856,
+        0.628,
+        0.996
+      ],
+      "f1": [
+        0.8138385502471169,
+        0.9224137931034483,
+        0.7639902676399026,
+        0.9613899613899614
+      ],
+      "support": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "confusion": [
+        [
+          247,
+          0,
+          2,
+          1
+        ],
+        [
+          33,
+          214,
+          2,
+          1
+        ],
+        [
+          76,
+          0,
+          157,
+          17
+        ],
+        [
+          1,
+          0,
+          0,
+          249
+        ]
+      ]
+    },
+    "resnet18": {
+      "display": "ResNet-18",
+      "macro_f1": 0.7342729941883966,
+      "accuracy": 0.767,
+      "test_loss": 1.5548088836669922,
+      "validation_f1": 0.9132465313128835,
+      "size": 64,
+      "strategy": "frozen + finetune",
+      "params": 11178564,
+      "file_bytes": 44784772,
+      "latency_ms": 7.972049992531538,
+      "latency_device": "cpu",
+      "latency_threads": 4,
+      "validation_stages": {
+        "frozen": {
+          "macro_f1": 0.7072746279957178,
+          "epoch": 3
+        },
+        "finetune": {
+          "macro_f1": 0.9132465313128835,
+          "epoch": 12
+        }
+      },
+      "selected_stage": "finetune",
+      "selected_epoch": 12,
+      "config": {
+        "run": "resnet18",
+        "family": "resnet18",
+        "size": 64,
+        "weighted": false,
+        "augmentation": false,
+        "stats": [
+          0.0,
+          1.0
+        ],
+        "seed": 42,
+        "train_count": 97477,
+        "val_count": 10832,
+        "class_counts": [
+          33484,
+          10213,
+          7754,
+          46026
+        ],
+        "batch": 128,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "criterion": "CrossEntropyLoss",
+        "plan": [
+          [
+            "frozen",
+            3,
+            0.001
+          ],
+          [
+            "finetune",
+            12,
+            0.0001
+          ]
+        ],
+        "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+        "batchnorm_policy": "frozen stage: all backbone BatchNorm layers in eval mode (ImageNet statistics); finetune stage: BatchNorm layers in the unfrozen stages update their statistics",
+        "weight_source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+        "pretraining_dataset": "ImageNet-1K",
+        "framework": "2.5.1+cu121",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "threads": 4,
+        "trainable": {
+          "frozen": {
+            "parameter_tensors": [
+              "fc.weight",
+              "fc.bias"
+            ],
+            "parameter_count": 2052
+          },
+          "finetune": {
+            "parameter_tensors": [
+              "layer3.0.conv1.weight",
+              "layer3.0.bn1.weight",
+              "layer3.0.bn1.bias",
+              "layer3.0.conv2.weight",
+              "layer3.0.bn2.weight",
+              "layer3.0.bn2.bias",
+              "layer3.0.downsample.0.weight",
+              "layer3.0.downsample.1.weight",
+              "layer3.0.downsample.1.bias",
+              "layer3.1.conv1.weight",
+              "layer3.1.bn1.weight",
+              "layer3.1.bn1.bias",
+              "layer3.1.conv2.weight",
+              "layer3.1.bn2.weight",
+              "layer3.1.bn2.bias",
+              "layer4.0.conv1.weight",
+              "layer4.0.bn1.weight",
+              "layer4.0.bn1.bias",
+              "layer4.0.conv2.weight",
+              "layer4.0.bn2.weight",
+              "layer4.0.bn2.bias",
+              "layer4.0.downsample.0.weight",
+              "layer4.0.downsample.1.weight",
+              "layer4.0.downsample.1.bias",
+              "layer4.1.conv1.weight",
+              "layer4.1.bn1.weight",
+              "layer4.1.bn1.bias",
+              "layer4.1.conv2.weight",
+              "layer4.1.bn2.weight",
+              "layer4.1.bn2.bias",
+              "fc.weight",
+              "fc.bias"
+            ],
+            "parameter_count": 10495492
+          }
+        },
+        "training_minutes": 22.79
+      },
+      "precision": [
+        0.6693766937669376,
+        0.9579439252336449,
+        0.971830985915493,
+        0.7109826589595376
+      ],
+      "recall": [
+        0.988,
+        0.82,
+        0.276,
+        0.984
+      ],
+      "f1": [
+        0.7980613893376414,
+        0.8836206896551724,
+        0.42990654205607476,
+        0.825503355704698
+      ],
+      "support": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "confusion": [
+        [
+          247,
+          0,
+          0,
+          3
+        ],
+        [
+          33,
+          205,
+          1,
+          11
+        ],
+        [
+          87,
+          8,
+          69,
+          86
+        ],
+        [
+          2,
+          1,
+          1,
+          246
+        ]
+      ]
+    },
+    "mobilenet_v2": {
+      "display": "MobileNetV2",
+      "macro_f1": 0.7143342017573316,
+      "accuracy": 0.749,
+      "test_loss": 1.2630479583740235,
+      "validation_f1": 0.8572485208811325,
+      "size": 64,
+      "strategy": "frozen + finetune",
+      "params": 2228996,
+      "file_bytes": 9133124,
+      "latency_ms": 12.212599976919591,
+      "latency_device": "cpu",
+      "latency_threads": 4,
+      "validation_stages": {
+        "frozen": {
+          "macro_f1": 0.7020343063691639,
+          "epoch": 2
+        },
+        "finetune": {
+          "macro_f1": 0.8572485208811325,
+          "epoch": 12
+        }
+      },
+      "selected_stage": "finetune",
+      "selected_epoch": 12,
+      "config": {
+        "run": "mobilenet_v2",
+        "family": "mobilenet_v2",
+        "size": 64,
+        "weighted": false,
+        "augmentation": false,
+        "stats": [
+          0.0,
+          1.0
+        ],
+        "seed": 42,
+        "train_count": 97477,
+        "val_count": 10832,
+        "class_counts": [
+          33484,
+          10213,
+          7754,
+          46026
+        ],
+        "batch": 128,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "criterion": "CrossEntropyLoss",
+        "plan": [
+          [
+            "frozen",
+            3,
+            0.001
+          ],
+          [
+            "finetune",
+            12,
+            0.0001
+          ]
+        ],
+        "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+        "batchnorm_policy": "frozen stage: all backbone BatchNorm layers in eval mode (ImageNet statistics); finetune stage: BatchNorm layers in the unfrozen stages update their statistics",
+        "weight_source": "https://download.pytorch.org/models/mobilenet_v2-7ebf99e0.pth",
+        "pretraining_dataset": "ImageNet-1K",
+        "framework": "2.5.1+cu121",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "threads": 4,
+        "trainable": {
+          "frozen": {
+            "parameter_tensors": [
+              "classifier.1.weight",
+              "classifier.1.bias"
+            ],
+            "parameter_count": 5124
+          },
+          "finetune": {
+            "parameter_tensors": [
+              "features.14.conv.0.0.weight",
+              "features.14.conv.0.1.weight",
+              "features.14.conv.0.1.bias",
+              "features.14.conv.1.0.weight",
+              "features.14.conv.1.1.weight",
+              "features.14.conv.1.1.bias",
+              "features.14.conv.2.weight",
+              "features.14.conv.3.weight",
+              "features.14.conv.3.bias",
+              "features.15.conv.0.0.weight",
+              "features.15.conv.0.1.weight",
+              "features.15.conv.0.1.bias",
+              "features.15.conv.1.0.weight",
+              "features.15.conv.1.1.weight",
+              "features.15.conv.1.1.bias",
+              "features.15.conv.2.weight",
+              "features.15.conv.3.weight",
+              "features.15.conv.3.bias",
+              "features.16.conv.0.0.weight",
+              "features.16.conv.0.1.weight",
+              "features.16.conv.0.1.bias",
+              "features.16.conv.1.0.weight",
+              "features.16.conv.1.1.weight",
+              "features.16.conv.1.1.bias",
+              "features.16.conv.2.weight",
+              "features.16.conv.3.weight",
+              "features.16.conv.3.bias",
+              "features.17.conv.0.0.weight",
+              "features.17.conv.0.1.weight",
+              "features.17.conv.0.1.bias",
+              "features.17.conv.1.0.weight",
+              "features.17.conv.1.1.weight",
+              "features.17.conv.1.1.bias",
+              "features.17.conv.2.weight",
+              "features.17.conv.3.weight",
+              "features.17.conv.3.bias",
+              "features.18.0.weight",
+              "features.18.1.weight",
+              "features.18.1.bias",
+              "classifier.1.weight",
+              "classifier.1.bias"
+            ],
+            "parameter_count": 1686468
+          }
+        },
+        "training_minutes": 26.74
+      },
+      "precision": [
+        0.6434316353887399,
+        0.8820960698689956,
+        0.9420289855072463,
+        0.7355623100303952
+      ],
+      "recall": [
+        0.96,
+        0.808,
+        0.26,
+        0.968
+      ],
+      "f1": [
+        0.7704654895666132,
+        0.8434237995824635,
+        0.40752351097178685,
+        0.8359240069084629
+      ],
+      "support": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "confusion": [
+        [
+          240,
+          4,
+          0,
+          6
+        ],
+        [
+          32,
+          202,
+          2,
+          14
+        ],
+        [
+          98,
+          20,
+          65,
+          67
+        ],
+        [
+          3,
+          3,
+          2,
+          242
+        ]
+      ]
+    },
+    "efficientnet_b0": {
+      "display": "EfficientNet-B0",
+      "macro_f1": 0.7253057288253919,
+      "accuracy": 0.749,
+      "test_loss": 1.2641881408691407,
+      "validation_f1": 0.879866515175807,
+      "size": 64,
+      "strategy": "frozen + finetune",
+      "params": 4012672,
+      "file_bytes": 16313438,
+      "latency_ms": 18.56674998998642,
+      "latency_device": "cpu",
+      "latency_threads": 4,
+      "validation_stages": {
+        "frozen": {
+          "macro_f1": 0.7227615567631474,
+          "epoch": 3
+        },
+        "finetune": {
+          "macro_f1": 0.879866515175807,
+          "epoch": 12
+        }
+      },
+      "selected_stage": "finetune",
+      "selected_epoch": 12,
+      "config": {
+        "run": "efficientnet_b0",
+        "family": "efficientnet_b0",
+        "size": 64,
+        "weighted": false,
+        "augmentation": false,
+        "stats": [
+          0.0,
+          1.0
+        ],
+        "seed": 42,
+        "train_count": 97477,
+        "val_count": 10832,
+        "class_counts": [
+          33484,
+          10213,
+          7754,
+          46026
+        ],
+        "batch": 128,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "criterion": "CrossEntropyLoss",
+        "plan": [
+          [
+            "frozen",
+            3,
+            0.001
+          ],
+          [
+            "finetune",
+            12,
+            0.0001
+          ]
+        ],
+        "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+        "batchnorm_policy": "frozen stage: all backbone BatchNorm layers in eval mode (ImageNet statistics); finetune stage: BatchNorm layers in the unfrozen stages update their statistics",
+        "weight_source": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth",
+        "pretraining_dataset": "ImageNet-1K",
+        "framework": "2.5.1+cu121",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "threads": 4,
+        "trainable": {
+          "frozen": {
+            "parameter_tensors": [
+              "classifier.1.weight",
+              "classifier.1.bias"
+            ],
+            "parameter_count": 5124
+          },
+          "finetune": {
+            "parameter_tensors": [
+              "features.6.0.block.0.0.weight",
+              "features.6.0.block.0.1.weight",
+              "features.6.0.block.0.1.bias",
+              "features.6.0.block.1.0.weight",
+              "features.6.0.block.1.1.weight",
+              "features.6.0.block.1.1.bias",
+              "features.6.0.block.2.fc1.weight",
+              "features.6.0.block.2.fc1.bias",
+              "features.6.0.block.2.fc2.weight",
+              "features.6.0.block.2.fc2.bias",
+              "features.6.0.block.3.0.weight",
+              "features.6.0.block.3.1.weight",
+              "features.6.0.block.3.1.bias",
+              "features.6.1.block.0.0.weight",
+              "features.6.1.block.0.1.weight",
+              "features.6.1.block.0.1.bias",
+              "features.6.1.block.1.0.weight",
+              "features.6.1.block.1.1.weight",
+              "features.6.1.block.1.1.bias",
+              "features.6.1.block.2.fc1.weight",
+              "features.6.1.block.2.fc1.bias",
+              "features.6.1.block.2.fc2.weight",
+              "features.6.1.block.2.fc2.bias",
+              "features.6.1.block.3.0.weight",
+              "features.6.1.block.3.1.weight",
+              "features.6.1.block.3.1.bias",
+              "features.6.2.block.0.0.weight",
+              "features.6.2.block.0.1.weight",
+              "features.6.2.block.0.1.bias",
+              "features.6.2.block.1.0.weight",
+              "features.6.2.block.1.1.weight",
+              "features.6.2.block.1.1.bias",
+              "features.6.2.block.2.fc1.weight",
+              "features.6.2.block.2.fc1.bias",
+              "features.6.2.block.2.fc2.weight",
+              "features.6.2.block.2.fc2.bias",
+              "features.6.2.block.3.0.weight",
+              "features.6.2.block.3.1.weight",
+              "features.6.2.block.3.1.bias",
+              "features.6.3.block.0.0.weight",
+              "features.6.3.block.0.1.weight",
+              "features.6.3.block.0.1.bias",
+              "features.6.3.block.1.0.weight",
+              "features.6.3.block.1.1.weight",
+              "features.6.3.block.1.1.bias",
+              "features.6.3.block.2.fc1.weight",
+              "features.6.3.block.2.fc1.bias",
+              "features.6.3.block.2.fc2.weight",
+              "features.6.3.block.2.fc2.bias",
+              "features.6.3.block.3.0.weight",
+              "features.6.3.block.3.1.weight",
+              "features.6.3.block.3.1.bias",
+              "features.7.0.block.0.0.weight",
+              "features.7.0.block.0.1.weight",
+              "features.7.0.block.0.1.bias",
+              "features.7.0.block.1.0.weight",
+              "features.7.0.block.1.1.weight",
+              "features.7.0.block.1.1.bias",
+              "features.7.0.block.2.fc1.weight",
+              "features.7.0.block.2.fc1.bias",
+              "features.7.0.block.2.fc2.weight",
+              "features.7.0.block.2.fc2.bias",
+              "features.7.0.block.3.0.weight",
+              "features.7.0.block.3.1.weight",
+              "features.7.0.block.3.1.bias",
+              "features.8.0.weight",
+              "features.8.1.weight",
+              "features.8.1.bias",
+              "classifier.1.weight",
+              "classifier.1.bias"
+            ],
+            "parameter_count": 3160864
+          }
+        },
+        "training_minutes": 36.82
+      },
+      "precision": [
+        0.6349206349206349,
+        0.9356435643564357,
+        0.9,
+        0.7242424242424242
+      ],
+      "recall": [
+        0.96,
+        0.756,
+        0.324,
+        0.956
+      ],
+      "f1": [
+        0.7643312101910829,
+        0.8362831858407079,
+        0.4764705882352941,
+        0.8241379310344827
+      ],
+      "support": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "confusion": [
+        [
+          240,
+          5,
+          2,
+          3
+        ],
+        [
+          45,
+          189,
+          3,
+          13
+        ],
+        [
+          88,
+          6,
+          81,
+          75
+        ],
+        [
+          5,
+          2,
+          4,
+          239
+        ]
+      ]
+    },
+    "plain_deep": {
+      "display": "Plain CNN, 12 conv",
+      "macro_f1": 0.8612224002660271,
+      "accuracy": 0.864,
+      "test_loss": 0.5520751113891602,
+      "validation_f1": 0.9406945273350416,
+      "size": 64,
+      "strategy": "scratch",
+      "params": 343924,
+      "file_bytes": 1400526,
+      "latency_ms": 4.760749987326562,
+      "latency_device": "cpu",
+      "latency_threads": 4,
+      "validation_stages": {
+        "scratch": {
+          "macro_f1": 0.9406945273350416,
+          "epoch": 11
+        }
+      },
+      "selected_stage": "scratch",
+      "selected_epoch": 11,
+      "config": {
+        "run": "plain_deep",
+        "family": "plain_deep",
+        "size": 64,
+        "weighted": false,
+        "augmentation": false,
+        "stats": [
+          0.18943297275524976,
+          0.20714813354946313
+        ],
+        "seed": 42,
+        "train_count": 97477,
+        "val_count": 10832,
+        "class_counts": [
+          33484,
+          10213,
+          7754,
+          46026
+        ],
+        "batch": 128,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "criterion": "CrossEntropyLoss",
+        "plan": [
+          [
+            "scratch",
+            15,
+            0.001
+          ]
+        ],
+        "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+        "batchnorm_policy": "all layers trained",
+        "weight_source": "random initialization",
+        "pretraining_dataset": null,
+        "framework": "2.5.1+cu121",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "threads": 4,
+        "trainable": {
+          "scratch": {
+            "parameter_tensors": [
+              "net.0.weight",
+              "net.1.weight",
+              "net.1.bias",
+              "net.3.conv1.weight",
+              "net.3.bn1.weight",
+              "net.3.bn1.bias",
+              "net.3.conv2.weight",
+              "net.3.bn2.weight",
+              "net.3.bn2.bias",
+              "net.5.weight",
+              "net.6.weight",
+              "net.6.bias",
+              "net.8.conv1.weight",
+              "net.8.bn1.weight",
+              "net.8.bn1.bias",
+              "net.8.conv2.weight",
+              "net.8.bn2.weight",
+              "net.8.bn2.bias",
+              "net.10.weight",
+              "net.11.weight",
+              "net.11.bias",
+              "net.13.conv1.weight",
+              "net.13.bn1.weight",
+              "net.13.bn1.bias",
+              "net.13.conv2.weight",
+              "net.13.bn2.weight",
+              "net.13.bn2.bias",
+              "net.15.weight",
+              "net.16.weight",
+              "net.16.bias",
+              "net.18.conv1.weight",
+              "net.18.bn1.weight",
+              "net.18.bn1.bias",
+              "net.18.conv2.weight",
+              "net.18.bn2.weight",
+              "net.18.bn2.bias",
+              "net.22.weight",
+              "net.22.bias"
+            ],
+            "parameter_count": 343924
+          }
+        },
+        "training_minutes": 123.54
+      },
+      "precision": [
+        0.6878453038674033,
+        0.9954128440366973,
+        0.9933774834437086,
+        0.9219330855018587
+      ],
+      "recall": [
+        0.996,
+        0.868,
+        0.6,
+        0.992
+      ],
+      "f1": [
+        0.8137254901960784,
+        0.9273504273504274,
+        0.7481296758104738,
+        0.9556840077071291
+      ],
+      "support": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "confusion": [
+        [
+          249,
+          0,
+          0,
+          1
+        ],
+        [
+          33,
+          217,
+          0,
+          0
+        ],
+        [
+          80,
+          0,
+          150,
+          20
+        ],
+        [
+          0,
+          1,
+          1,
+          248
+        ]
+      ]
+    },
+    "residual": {
+      "display": "Residual CNN, 12 conv",
+      "macro_f1": 0.8629866438433206,
+      "accuracy": 0.863,
+      "test_loss": 0.5738713150024414,
+      "validation_f1": 0.9445343941812834,
+      "size": 64,
+      "strategy": "scratch",
+      "params": 343924,
+      "file_bytes": 1400526,
+      "latency_ms": 5.181549931876361,
+      "latency_device": "cpu",
+      "latency_threads": 4,
+      "validation_stages": {
+        "scratch": {
+          "macro_f1": 0.9445343941812834,
+          "epoch": 14
+        }
+      },
+      "selected_stage": "scratch",
+      "selected_epoch": 14,
+      "config": {
+        "run": "residual",
+        "family": "residual",
+        "size": 64,
+        "weighted": false,
+        "augmentation": false,
+        "stats": [
+          0.18943297275524976,
+          0.20714813354946313
+        ],
+        "seed": 42,
+        "train_count": 97477,
+        "val_count": 10832,
+        "class_counts": [
+          33484,
+          10213,
+          7754,
+          46026
+        ],
+        "batch": 128,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "criterion": "CrossEntropyLoss",
+        "plan": [
+          [
+            "scratch",
+            15,
+            0.001
+          ]
+        ],
+        "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+        "batchnorm_policy": "all layers trained",
+        "weight_source": "random initialization",
+        "pretraining_dataset": null,
+        "framework": "2.5.1+cu121",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "threads": 4,
+        "trainable": {
+          "scratch": {
+            "parameter_tensors": [
+              "net.0.weight",
+              "net.1.weight",
+              "net.1.bias",
+              "net.3.conv1.weight",
+              "net.3.bn1.weight",
+              "net.3.bn1.bias",
+              "net.3.conv2.weight",
+              "net.3.bn2.weight",
+              "net.3.bn2.bias",
+              "net.5.weight",
+              "net.6.weight",
+              "net.6.bias",
+              "net.8.conv1.weight",
+              "net.8.bn1.weight",
+              "net.8.bn1.bias",
+              "net.8.conv2.weight",
+              "net.8.bn2.weight",
+              "net.8.bn2.bias",
+              "net.10.weight",
+              "net.11.weight",
+              "net.11.bias",
+              "net.13.conv1.weight",
+              "net.13.bn1.weight",
+              "net.13.bn1.bias",
+              "net.13.conv2.weight",
+              "net.13.bn2.weight",
+              "net.13.bn2.bias",
+              "net.15.weight",
+              "net.16.weight",
+              "net.16.bias",
+              "net.18.conv1.weight",
+              "net.18.bn1.weight",
+              "net.18.bn1.bias",
+              "net.18.conv2.weight",
+              "net.18.bn2.weight",
+              "net.18.bn2.bias",
+              "net.22.weight",
+              "net.22.bias"
+            ],
+            "parameter_count": 343924
+          }
+        },
+        "training_minutes": 125.7
+      },
+      "precision": [
+        0.6833333333333333,
+        0.9903846153846154,
+        0.9879518072289156,
+        0.9285714285714286
+      ],
+      "recall": [
+        0.984,
+        0.824,
+        0.656,
+        0.988
+      ],
+      "f1": [
+        0.8065573770491803,
+        0.8995633187772926,
+        0.7884615384615384,
+        0.9573643410852714
+      ],
+      "support": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "confusion": [
+        [
+          246,
+          0,
+          2,
+          2
+        ],
+        [
+          43,
+          206,
+          0,
+          1
+        ],
+        [
+          70,
+          0,
+          164,
+          16
+        ],
+        [
+          1,
+          2,
+          0,
+          247
+        ]
+      ]
+    },
+    "resnet_weight": {
+      "display": "ResNet-18 + class weighting",
+      "macro_f1": 0.7392815710022339,
+      "accuracy": 0.772,
+      "test_loss": 1.3240809097290038,
+      "validation_f1": 0.9016012334525271,
+      "size": 64,
+      "strategy": "frozen + finetune",
+      "params": 11178564,
+      "file_bytes": 44784836,
+      "latency_ms": 8.096599951386452,
+      "latency_device": "cpu",
+      "latency_threads": 4,
+      "validation_stages": {
+        "frozen": {
+          "macro_f1": 0.6989791603441335,
+          "epoch": 2
+        },
+        "finetune": {
+          "macro_f1": 0.9016012334525271,
+          "epoch": 8
+        }
+      },
+      "selected_stage": "finetune",
+      "selected_epoch": 8,
+      "config": {
+        "run": "resnet_weight",
+        "family": "resnet18",
+        "size": 64,
+        "weighted": true,
+        "augmentation": false,
+        "stats": [
+          0.0,
+          1.0
+        ],
+        "seed": 42,
+        "train_count": 97477,
+        "val_count": 10832,
+        "class_counts": [
+          33484,
+          10213,
+          7754,
+          46026
+        ],
+        "batch": 128,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "criterion": "CrossEntropyLoss",
+        "plan": [
+          [
+            "frozen",
+            3,
+            0.001
+          ],
+          [
+            "finetune",
+            12,
+            0.0001
+          ]
+        ],
+        "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+        "batchnorm_policy": "frozen stage: all backbone BatchNorm layers in eval mode (ImageNet statistics); finetune stage: BatchNorm layers in the unfrozen stages update their statistics",
+        "weight_source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+        "pretraining_dataset": "ImageNet-1K",
+        "framework": "2.5.1+cu121",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "threads": 4,
+        "trainable": {
+          "frozen": {
+            "parameter_tensors": [
+              "fc.weight",
+              "fc.bias"
+            ],
+            "parameter_count": 2052
+          },
+          "finetune": {
+            "parameter_tensors": [
+              "layer3.0.conv1.weight",
+              "layer3.0.bn1.weight",
+              "layer3.0.bn1.bias",
+              "layer3.0.conv2.weight",
+              "layer3.0.bn2.weight",
+              "layer3.0.bn2.bias",
+              "layer3.0.downsample.0.weight",
+              "layer3.0.downsample.1.weight",
+              "layer3.0.downsample.1.bias",
+              "layer3.1.conv1.weight",
+              "layer3.1.bn1.weight",
+              "layer3.1.bn1.bias",
+              "layer3.1.conv2.weight",
+              "layer3.1.bn2.weight",
+              "layer3.1.bn2.bias",
+              "layer4.0.conv1.weight",
+              "layer4.0.bn1.weight",
+              "layer4.0.bn1.bias",
+              "layer4.0.conv2.weight",
+              "layer4.0.bn2.weight",
+              "layer4.0.bn2.bias",
+              "layer4.0.downsample.0.weight",
+              "layer4.0.downsample.1.weight",
+              "layer4.0.downsample.1.bias",
+              "layer4.1.conv1.weight",
+              "layer4.1.bn1.weight",
+              "layer4.1.bn1.bias",
+              "layer4.1.conv2.weight",
+              "layer4.1.bn2.weight",
+              "layer4.1.bn2.bias",
+              "fc.weight",
+              "fc.bias"
+            ],
+            "parameter_count": 10495492
+          }
+        },
+        "class_weights": [
+          0.7277879118919373,
+          2.386101007461548,
+          3.1427972316741943,
+          0.5294670462608337
+        ],
+        "training_minutes": 23.05
+      },
+      "precision": [
+        0.6380208333333334,
+        0.9282700421940928,
+        0.9315068493150684,
+        0.7810457516339869
+      ],
+      "recall": [
+        0.98,
+        0.88,
+        0.272,
+        0.956
+      ],
+      "f1": [
+        0.7728706624605678,
+        0.9034907597535934,
+        0.42105263157894735,
+        0.8597122302158273
+      ],
+      "support": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "confusion": [
+        [
+          245,
+          1,
+          0,
+          4
+        ],
+        [
+          23,
+          220,
+          1,
+          6
+        ],
+        [
+          114,
+          11,
+          68,
+          57
+        ],
+        [
+          2,
+          5,
+          4,
+          239
+        ]
+      ]
+    },
+    "resnet_augment": {
+      "display": "ResNet-18 + augmentation",
+      "macro_f1": 0.7863871825384062,
+      "accuracy": 0.805,
+      "test_loss": 0.8840134735107422,
+      "validation_f1": 0.909094498696857,
+      "size": 64,
+      "strategy": "frozen + finetune",
+      "params": 11178564,
+      "file_bytes": 44784772,
+      "latency_ms": 7.2257500141859055,
+      "latency_device": "cpu",
+      "latency_threads": 4,
+      "validation_stages": {
+        "frozen": {
+          "macro_f1": 0.7159735610726177,
+          "epoch": 3
+        },
+        "finetune": {
+          "macro_f1": 0.909094498696857,
+          "epoch": 10
+        }
+      },
+      "selected_stage": "finetune",
+      "selected_epoch": 10,
+      "config": {
+        "run": "resnet_augment",
+        "family": "resnet18",
+        "size": 64,
+        "weighted": false,
+        "augmentation": true,
+        "stats": [
+          0.0,
+          1.0
+        ],
+        "seed": 42,
+        "train_count": 97477,
+        "val_count": 10832,
+        "class_counts": [
+          33484,
+          10213,
+          7754,
+          46026
+        ],
+        "batch": 128,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "criterion": "CrossEntropyLoss",
+        "plan": [
+          [
+            "frozen",
+            3,
+            0.001
+          ],
+          [
+            "finetune",
+            12,
+            0.0001
+          ]
+        ],
+        "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+        "batchnorm_policy": "frozen stage: all backbone BatchNorm layers in eval mode (ImageNet statistics); finetune stage: BatchNorm layers in the unfrozen stages update their statistics",
+        "weight_source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+        "pretraining_dataset": "ImageNet-1K",
+        "framework": "2.5.1+cu121",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "threads": 4,
+        "trainable": {
+          "frozen": {
+            "parameter_tensors": [
+              "fc.weight",
+              "fc.bias"
+            ],
+            "parameter_count": 2052
+          },
+          "finetune": {
+            "parameter_tensors": [
+              "layer3.0.conv1.weight",
+              "layer3.0.bn1.weight",
+              "layer3.0.bn1.bias",
+              "layer3.0.conv2.weight",
+              "layer3.0.bn2.weight",
+              "layer3.0.bn2.bias",
+              "layer3.0.downsample.0.weight",
+              "layer3.0.downsample.1.weight",
+              "layer3.0.downsample.1.bias",
+              "layer3.1.conv1.weight",
+              "layer3.1.bn1.weight",
+              "layer3.1.bn1.bias",
+              "layer3.1.conv2.weight",
+              "layer3.1.bn2.weight",
+              "layer3.1.bn2.bias",
+              "layer4.0.conv1.weight",
+              "layer4.0.bn1.weight",
+              "layer4.0.bn1.bias",
+              "layer4.0.conv2.weight",
+              "layer4.0.bn2.weight",
+              "layer4.0.bn2.bias",
+              "layer4.0.downsample.0.weight",
+              "layer4.0.downsample.1.weight",
+              "layer4.0.downsample.1.bias",
+              "layer4.1.conv1.weight",
+              "layer4.1.bn1.weight",
+              "layer4.1.bn1.bias",
+              "layer4.1.conv2.weight",
+              "layer4.1.bn2.weight",
+              "layer4.1.bn2.bias",
+              "fc.weight",
+              "fc.bias"
+            ],
+            "parameter_count": 10495492
+          }
+        },
+        "training_minutes": 23.31
+      },
+      "precision": [
+        0.7101449275362319,
+        1.0,
+        0.98,
+        0.7264705882352941
+      ],
+      "recall": [
+        0.98,
+        0.86,
+        0.392,
+        0.988
+      ],
+      "f1": [
+        0.8235294117647058,
+        0.9247311827956989,
+        0.56,
+        0.8372881355932204
+      ],
+      "support": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "confusion": [
+        [
+          245,
+          0,
+          0,
+          5
+        ],
+        [
+          24,
+          215,
+          0,
+          11
+        ],
+        [
+          75,
+          0,
+          98,
+          77
+        ],
+        [
+          1,
+          0,
+          2,
+          247
+        ]
+      ]
+    },
+    "resnet_28": {
+      "display": "ResNet-18 at 28 x 28",
+      "macro_f1": 0.6582852710885752,
+      "accuracy": 0.691,
+      "test_loss": 1.47555029296875,
+      "validation_f1": 0.8107436542020465,
+      "size": 28,
+      "strategy": "frozen + finetune",
+      "params": 11178564,
+      "file_bytes": 44784772,
+      "latency_ms": 6.356599973514676,
+      "latency_device": "cpu",
+      "latency_threads": 4,
+      "validation_stages": {
+        "frozen": {
+          "macro_f1": 0.5383511974464359,
+          "epoch": 3
+        },
+        "finetune": {
+          "macro_f1": 0.8107436542020465,
+          "epoch": 12
+        }
+      },
+      "selected_stage": "finetune",
+      "selected_epoch": 12,
+      "config": {
+        "run": "resnet_28",
+        "family": "resnet18",
+        "size": 28,
+        "weighted": false,
+        "augmentation": false,
+        "stats": [
+          0.0,
+          1.0
+        ],
+        "seed": 42,
+        "train_count": 97477,
+        "val_count": 10832,
+        "class_counts": [
+          33484,
+          10213,
+          7754,
+          46026
+        ],
+        "batch": 128,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "criterion": "CrossEntropyLoss",
+        "plan": [
+          [
+            "frozen",
+            3,
+            0.001
+          ],
+          [
+            "finetune",
+            12,
+            0.0001
+          ]
+        ],
+        "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+        "batchnorm_policy": "frozen stage: all backbone BatchNorm layers in eval mode (ImageNet statistics); finetune stage: BatchNorm layers in the unfrozen stages update their statistics",
+        "weight_source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+        "pretraining_dataset": "ImageNet-1K",
+        "framework": "2.5.1+cu121",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "threads": 4,
+        "trainable": {
+          "frozen": {
+            "parameter_tensors": [
+              "fc.weight",
+              "fc.bias"
+            ],
+            "parameter_count": 2052
+          },
+          "finetune": {
+            "parameter_tensors": [
+              "layer3.0.conv1.weight",
+              "layer3.0.bn1.weight",
+              "layer3.0.bn1.bias",
+              "layer3.0.conv2.weight",
+              "layer3.0.bn2.weight",
+              "layer3.0.bn2.bias",
+              "layer3.0.downsample.0.weight",
+              "layer3.0.downsample.1.weight",
+              "layer3.0.downsample.1.bias",
+              "layer3.1.conv1.weight",
+              "layer3.1.bn1.weight",
+              "layer3.1.bn1.bias",
+              "layer3.1.conv2.weight",
+              "layer3.1.bn2.weight",
+              "layer3.1.bn2.bias",
+              "layer4.0.conv1.weight",
+              "layer4.0.bn1.weight",
+              "layer4.0.bn1.bias",
+              "layer4.0.conv2.weight",
+              "layer4.0.bn2.weight",
+              "layer4.0.bn2.bias",
+              "layer4.0.downsample.0.weight",
+              "layer4.0.downsample.1.weight",
+              "layer4.0.downsample.1.bias",
+              "layer4.1.conv1.weight",
+              "layer4.1.bn1.weight",
+              "layer4.1.bn1.bias",
+              "layer4.1.conv2.weight",
+              "layer4.1.bn2.weight",
+              "layer4.1.bn2.bias",
+              "fc.weight",
+              "fc.bias"
+            ],
+            "parameter_count": 10495492
+          }
+        },
+        "training_minutes": 9.11
+      },
+      "precision": [
+        0.6281690140845071,
+        0.8497652582159625,
+        0.8082191780821918,
+        0.6350974930362117
+      ],
+      "recall": [
+        0.892,
+        0.724,
+        0.236,
+        0.912
+      ],
+      "f1": [
+        0.7371900826446282,
+        0.7818574514038877,
+        0.3653250773993808,
+        0.7487684729064039
+      ],
+      "support": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "confusion": [
+        [
+          223,
+          16,
+          4,
+          7
+        ],
+        [
+          47,
+          181,
+          3,
+          19
+        ],
+        [
+          76,
+          10,
+          59,
+          105
+        ],
+        [
+          9,
+          6,
+          7,
+          228
+        ]
+      ]
+    }
+  },
+  "demo_model": "baseline",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "torch": "2.5.1+cu121",
+  "test_sample": 0,
+  "test_count": 1000
+}

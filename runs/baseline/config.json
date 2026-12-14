@@ -1,0 +1,40 @@
+{
+  "run": "baseline",
+  "family": "plain",
+  "size": 64,
+  "weighted": false,
+  "augmentation": false,
+  "stats": [
+    0.18943297275524976,
+    0.20714813354946313
+  ],
+  "seed": 42,
+  "train_count": 97477,
+  "val_count": 10832,
+  "class_counts": [
+    33484,
+    10213,
+    7754,
+    46026
+  ],
+  "batch": 128,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "criterion": "CrossEntropyLoss",
+  "plan": [
+    [
+      "scratch",
+      15,
+      0.001
+    ]
+  ],
+  "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+  "batchnorm_policy": "all layers trained",
+  "weight_source": "random initialization",
+  "pretraining_dataset": null,
+  "framework": "2.5.1+cu121",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "threads": 4,
+  "trainable": {}
+}

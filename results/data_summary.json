@@ -1,0 +1,68 @@
+{
+  "image_shape": {
+    "28": [
+      28,
+      28
+    ],
+    "64": [
+      64,
+      64
+    ]
+  },
+  "dtype": "uint8",
+  "classes": [
+    "CNV",
+    "DME",
+    "Drusen",
+    "Normal"
+  ],
+  "train_pixel_mean_64": 0.18943297275524976,
+  "train_pixel_std_64": 0.20714813354946313,
+  "splits": {
+    "train": {
+      "samples": 97477,
+      "class_counts": [
+        33484,
+        10213,
+        7754,
+        46026
+      ],
+      "class_percent": [
+        34.4,
+        10.5,
+        8.0,
+        47.2
+      ]
+    },
+    "val": {
+      "samples": 10832,
+      "class_counts": [
+        3721,
+        1135,
+        862,
+        5114
+      ],
+      "class_percent": [
+        34.4,
+        10.5,
+        8.0,
+        47.2
+      ]
+    },
+    "test": {
+      "samples": 1000,
+      "class_counts": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "class_percent": [
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ]
+    }
+  }
+}

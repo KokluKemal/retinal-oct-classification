@@ -1,0 +1,85 @@
+{
+  "run": "residual",
+  "family": "residual",
+  "size": 64,
+  "weighted": false,
+  "augmentation": false,
+  "stats": [
+    0.18943297275524976,
+    0.20714813354946313
+  ],
+  "seed": 42,
+  "train_count": 97477,
+  "val_count": 10832,
+  "class_counts": [
+    33484,
+    10213,
+    7754,
+    46026
+  ],
+  "batch": 128,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "criterion": "CrossEntropyLoss",
+  "plan": [
+    [
+      "scratch",
+      15,
+      0.001
+    ]
+  ],
+  "checkpoint_selection": "highest validation macro-F1 over all epochs; first one kept when tied",
+  "batchnorm_policy": "all layers trained",
+  "weight_source": "random initialization",
+  "pretraining_dataset": null,
+  "framework": "2.5.1+cu121",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "threads": 4,
+  "trainable": {
+    "scratch": {
+      "parameter_tensors": [
+        "net.0.weight",
+        "net.1.weight",
+        "net.1.bias",
+        "net.3.conv1.weight",
+        "net.3.bn1.weight",
+        "net.3.bn1.bias",
+        "net.3.conv2.weight",
+        "net.3.bn2.weight",
+        "net.3.bn2.bias",
+        "net.5.weight",
+        "net.6.weight",
+        "net.6.bias",
+        "net.8.conv1.weight",
+        "net.8.bn1.weight",
+        "net.8.bn1.bias",
+        "net.8.conv2.weight",
+        "net.8.bn2.weight",
+        "net.8.bn2.bias",
+        "net.10.weight",
+        "net.11.weight",
+        "net.11.bias",
+        "net.13.conv1.weight",
+        "net.13.bn1.weight",
+        "net.13.bn1.bias",
+        "net.13.conv2.weight",
+        "net.13.bn2.weight",
+        "net.13.bn2.bias",
+        "net.15.weight",
+        "net.16.weight",
+        "net.16.bias",
+        "net.18.conv1.weight",
+        "net.18.bn1.weight",
+        "net.18.bn1.bias",
+        "net.18.conv2.weight",
+        "net.18.bn2.weight",
+        "net.18.bn2.bias",
+        "net.22.weight",
+        "net.22.bias"
+      ],
+      "parameter_count": 343924
+    }
+  },
+  "training_minutes": 125.7
+}

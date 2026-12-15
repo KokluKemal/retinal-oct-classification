@@ -22,6 +22,8 @@ python demo.py results/oct_test_0000.png --checkpoint runs/resnet18/best.pt
 python demo.py /path/to/image.png --checkpoint runs/residual/best.pt
 ```
 
+For a click-through version, run `python demo_gui.py` (uses tkinter, which ships with Python; sample test scans are in `results/samples/`).
+
 Inference runs offline on the CPU (`--device cpu|mps|cuda` is optional). `Demo.ipynb` uses the same
 function and also shows the image (open it after `python -m pip install notebook`). The models are for coursework only, not for clinical use.
 
@@ -79,6 +81,7 @@ Exact settings, trainable layers, weight URLs and timings are stored in `runs/<r
 | `explore.py` | dataset exploration figures |
 | `evaluate.py` | final test evaluation, comparison table, figures, data audit |
 | `demo.py`, `Demo.ipynb` | inference with a saved model |
+| `demo_gui.py` | desktop demo window: click a sample test scan, choose a model, see the prediction and the four scores (`python demo_gui.py`) |
 | `download_data.py` | download and verify the official data |
 | `test_oct.py` | unit tests |
 | `run_experiments.sh` | the full pipeline |
